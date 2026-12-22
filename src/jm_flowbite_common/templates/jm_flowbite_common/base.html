@@ -1,0 +1,22 @@
+{% load jm_flowbite i18n %}{% get_current_language as language %}<!doctype html>
+<html lang="{{ language|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}</title>
+  {% block extra_head %}{% endblock %}
+  {% jm_styles %}
+  {% block additional_css %}{% endblock %}
+</head>
+<body>
+  {% block body %}
+  <main>
+    {% block page_heading %}{% endblock %}
+    {% block message %}{% jm_messages %}{% endblock %}
+    {% block content %}{% endblock %}
+  </main>
+  {% endblock %}
+  {% block additional_js %}{% endblock %}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

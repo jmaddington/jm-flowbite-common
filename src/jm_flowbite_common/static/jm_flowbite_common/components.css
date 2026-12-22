@@ -1,0 +1,106 @@
+/* Plain CSS so packaged templates do not need to be scanned by Tailwind. */
+.jmfc-pager {
+  container-type: inline-size;
+  --_ink: #374151;
+  --_faint: #6b7280;
+  --_line: #d1d5db;
+  --_paper: #fff;
+  --_hover: #f3f4f6;
+  --_focus: #1d4ed8;
+}
+
+:where(.dark, [data-theme="dark"]) .jmfc-pager {
+  --_ink: #f3f4f6;
+  --_faint: #9ca3af;
+  --_line: #4b5563;
+  --_paper: #1f2937;
+  --_hover: #374151;
+  --_focus: #93c5fd;
+}
+
+.jmfc-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem;
+  font: 500 .875rem/1.35 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.jmfc-pages > :is(a, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 2.625rem;
+  min-height: 2.625rem;
+  padding: .375rem .625rem;
+  border: 1px solid var(--_line);
+  border-radius: .5rem;
+  background: var(--_paper);
+  color: var(--_ink);
+  text-decoration: none;
+}
+
+.jmfc-pages > a:hover {
+  background: var(--_hover);
+}
+
+.jmfc-pages > a:focus-visible {
+  outline: 2px solid var(--_focus);
+  outline-offset: 1px;
+}
+
+.jmfc-pages > [aria-disabled] {
+  color: var(--_faint);
+}
+
+.jmfc-pages > .jmfc-gap {
+  min-width: 1.5rem;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+}
+
+.jmfc-pages > .jmfc-current {
+  font-weight: 700;
+  color: var(--jmfc-on-accent, white);
+  background: var(--jmfc-accent, #1d4ed8);
+  border-color: var(--jmfc-accent, #1d4ed8);
+}
+
+.jmfc-compact {
+  display: none;
+}
+
+@container (width < 35rem) {
+  .jmfc-pages > .jmfc-number,
+  .jmfc-pages > .jmfc-gap,
+  .jmfc-wide {
+    display: none;
+  }
+
+  .jmfc-compact {
+    display: inline;
+  }
+}
+
+.jmfc-notice {
+  margin-block: .75rem;
+  border-radius: .5rem;
+  border-inline-start: .25rem solid currentColor;
+  padding: .875rem 1rem;
+  overflow-wrap: anywhere;
+  font: 500 .875rem/1.5 system-ui, sans-serif;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.jmfc-notice.jmfc-success { background: #ecfdf5; color: #065f46; }
+.jmfc-notice.jmfc-warning { background: #fffbeb; color: #92400e; }
+.jmfc-notice.jmfc-error { background: #fef2f2; color: #991b1b; }
+
+:where(.dark, [data-theme="dark"]) .jmfc-notice.jmfc-info { background: #172554; color: #bfdbfe; }
+:where(.dark, [data-theme="dark"]) .jmfc-notice.jmfc-success { background: #022c22; color: #a7f3d0; }
+:where(.dark, [data-theme="dark"]) .jmfc-notice.jmfc-warning { background: #451a03; color: #fde68a; }
+:where(.dark, [data-theme="dark"]) .jmfc-notice.jmfc-error { background: #450a0a; color: #fecaca; }

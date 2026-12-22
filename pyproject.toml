@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jm-flowbite-common"
+dynamic = ["version"]
+description = "Accessible Django pagination, messages and layouts for Flowbite projects"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Django>=5.2,<6.1"]
+classifiers = [
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.urls]
+Repository = "https://github.com/jmaddington/jm-flowbite-common"
+Issues = "https://github.com/jmaddington/jm-flowbite-common/issues"
+
+[tool.hatch.version]
+path = "src/jm_flowbite_common/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jm_flowbite_common"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/example", "/tests", "/pyproject.toml", "/README.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

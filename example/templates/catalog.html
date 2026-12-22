@@ -1,0 +1,61 @@
+{% extends "jm_flowbite_common/base.html" %}
+{% load jm_flowbite %}
+
+{% block title %}Seed library{% endblock %}
+{% block additional_css %}
+<style>
+  body {
+    margin: 0;
+    background: #f5f7f2;
+    color: #24382d;
+    font: 1rem/1.5 system-ui, sans-serif;
+    --jmfc-accent: #215c46;
+  }
+  main { max-width: 42rem; margin: 5vh auto; padding: 1rem; }
+  h1 { margin: 0 0 .5rem; font: 500 clamp(2.25rem, 7vw, 3.75rem)/1.1 Georgia, serif; }
+  header p, legend { font-size: .875rem; font-weight: 600; }
+  header p { color: #487361; text-transform: uppercase; letter-spacing: .12em; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  form, .filters { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; }
+  form { justify-content: space-between; margin: 1.75rem 0 1rem; }
+  legend { margin-bottom: .5rem; }
+  label { display: flex; gap: .25rem; align-items: center; min-height: 2.5rem; cursor: pointer; }
+  input { accent-color: var(--jmfc-accent); width: 1rem; height: 1rem; margin: 0 .15rem; }
+  button { border: 0; border-radius: .5rem; padding: .75rem 1rem; font: inherit;
+           color: white; background: var(--jmfc-accent); cursor: pointer; }
+  ul { list-style: none; border-radius: .875rem; padding: 0 1.25rem;
+       border: 1px solid #d6e0d4; background: white; margin: 1rem 0 1.5rem; }
+  li { display: flex; justify-content: space-between; gap: .5rem; align-items: center;
+       padding: 1.125rem 0; font-weight: 600; }
+  li + li { border-top: 1px solid #e3ebe5; }
+  li span { color: #456552; font-size: .875rem; font-weight: 400; }
+</style>
+{% endblock %}
+{% block page_heading %}
+<header>
+  <p>Community garden</p>
+  <h1>Seed library</h1>
+</header>
+{% endblock %}
+{% block content %}
+<form method="get">
+  <fieldset>
+    <legend>Filter by plant group</legend>
+    <div class="filters">
+      {% for group in groups %}
+        <label>
+          <input type="checkbox" name="group" value="{{ group }}"{% if group in selected %} checked{% endif %}>
+          {{ group }}
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <button type="submit">Apply filters</button>
+</form>
+<ul id="varieties">
+  {% for plant, group in plants %}
+    <li>{{ plant }} <span>{{ group }}</span></li>
+  {% endfor %}
+</ul>
+{% jm_pagination plants label="Seed catalog" anchor="varieties" %}
+{% endblock %}

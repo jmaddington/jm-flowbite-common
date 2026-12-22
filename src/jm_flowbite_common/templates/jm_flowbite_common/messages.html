@@ -1,0 +1,3 @@
+{% for tone, urgent, message in notices %}
+<div class="jmfc-notice jmfc-{{ tone }}" role="{% if urgent %}alert{% else %}status{% endif %}">{{ message|force_escape }}</div>
+{% endfor %}

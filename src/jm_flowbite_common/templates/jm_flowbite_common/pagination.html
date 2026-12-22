@@ -1,0 +1,28 @@
+{% load i18n %}{% if entries %}
+<nav class="jmfc-pager" aria-label="{{ label }}">
+  <div class="jmfc-pages">
+    {% if previous %}
+      <a class="jmfc-step" rel="prev" href="{{ previous }}">{% translate "Previous" %}</a>
+    {% else %}
+      <span class="jmfc-step" aria-disabled="true">{% translate "Previous" %}</span>
+    {% endif %}
+    {% for number, link in entries %}
+      {% if link %}
+        <a class="jmfc-number" href="{{ link }}" aria-label="{% blocktranslate %}Page {{ number }}{% endblocktranslate %}">{{ number }}</a>
+      {% elif number == page.number %}
+        <span class="jmfc-current" aria-current="page">
+          <span class="jmfc-wide">{{ number }}</span>
+          <span class="jmfc-compact">{% blocktranslate with total=page.paginator.num_pages %}{{ number }} of {{ total }}{% endblocktranslate %}</span>
+        </span>
+      {% else %}
+        <span class="jmfc-gap" aria-hidden="true">{{ number }}</span>
+      {% endif %}
+    {% endfor %}
+    {% if following %}
+      <a class="jmfc-step" rel="next" href="{{ following }}">{% translate "Next" %}</a>
+    {% else %}
+      <span class="jmfc-step" aria-disabled="true">{% translate "Next" %}</span>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}
